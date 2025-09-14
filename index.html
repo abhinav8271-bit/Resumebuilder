@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbhiResume - Professional Resume Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              background: 'var(--bg-color)',
+              primary: 'var(--primary-color)',
+              accent: 'var(--accent-color)',
+              text_dark: 'var(--text-dark-color)',
+              text_light: 'var(--text-light-color)',
+              card_bg: 'var(--card-bg-color)',
+              border_light: 'var(--border-light-color)',
+              input_bg: 'var(--input-bg-color)',
+              'cyber-pink': '#FF00A8',
+              'cyber-purple': '#A200FF',
+            },
+            boxShadow: {
+              'custom-light': '0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 15px rgba(0, 0, 0, 0.02)',
+              'custom-heavy': '0 10px 20px rgba(0, 0, 0, 0.1), 0 20px 40px rgba(0, 0, 0, 0.05)',
+              'primary-glow': 'var(--box-shadow-primary-glow)',
+            },
+            animation: {
+                fadeIn: 'fadeIn 0.5s ease-out forwards',
+                slideIn: 'slideIn 0.7s ease-out forwards',
+                scaleUp: 'scaleUp 0.3s ease-out forwards',
+                float: 'float 4s ease-in-out infinite',
+                'hero-card-float': 'hero-card-float 6s ease-in-out infinite',
+            },
+            keyframes: {
+                fadeIn: {
+                    '0%': { opacity: 0 },
+                    '100%': { opacity: 1 },
+                },
+                slideIn: {
+                    '0%': { transform: 'translateY(20px)', opacity: 0 },
+                    '100%': { transform: 'translateY(0)', opacity: 1 },
+                },
+                scaleUp: {
+                    '0%': { transform: 'scale(0.95)', opacity: 0 },
+                    '100%': { transform: 'scale(1)', opacity: 1 },
+                },
+                 float: {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(-15px)' },
+                },
+                'hero-card-float': {
+                    '0%, 100%': { transform: 'translateY(0) rotate(-3deg)' },
+                    '50%': { transform: 'translateY(-20px) rotate(3deg)' },
+                }
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="main.css">
+</head>
+<body class="p-0">
+    <!-- Landing Page -->
+    <main id="landing-page" class="animate-fadeIn">
+        <header class="fixed top-0 left-0 right-0 z-40 bg-card_bg/80 backdrop-blur-sm border-b border-border_light no-print">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <a href="#" class="header-logo flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-cyber-pink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18L5 22l7-4 7 4-7-4zm0 0V4m-7 4l7-4 7 4"/></svg>
+                        <span class="text-2xl font-bold text-primary">AbhiResume</span>
+                    </a>
+                    <div class="flex items-center space-x-2 sm:space-x-4">
+                        <button id="theme-toggle-landing" class="p-2 rounded-full text-text_light hover:bg-border_light transition-colors">
+                            <svg id="moon-icon-landing" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                            <svg id="sun-icon-landing" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="display: none;"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.332 1.668a1 1 0 01.707 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 01.707-.007zm2.365 4.966a1 1 0 01-.257 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414.257zM19 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM4.332 15.668a1 1 0 01-1.414-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707zM10 18a1 1 0 01-1-1v-1a1 1 0 112 0v1a1 1 0 01-1 1zM2.707 13.293a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 111.414-1.414l.707.707zM10 6a4 4 0 110 8 4 4 0 010-8z"></path></svg>
+                        </button>
+                        <button id="start-building-btn" class="btn-gradient px-4 sm:px-6 py-2 font-semibold rounded-lg hover:opacity-90 transition-opacity transform hover:scale-105 text-sm sm:text-base">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <section class="relative pt-40 pb-20 overflow-hidden hero-gradient min-h-[80vh] sm:min-h-screen flex items-center">
+            <div id="interactive-grid"></div>
+            <div class="glowing-blob top-0 -left-1/4"></div>
+            <div class="glowing-blob bottom-0 -right-1/4"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2 text-center lg:text-left">
+                        <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold font-serif text-primary leading-tight animate-slideIn">Where Careers Take Flight</h1>
+                        <p class="mt-6 text-base sm:text-lg md:text-xl text-text_light max-w-2xl mx-auto lg:mx-0 animate-slideIn" style="animation-delay: 0.2s;">Transform your experience into opportunity. Build a resume that hiring managers can't ignore, and land your dream job, faster.</p>
+                        <button id="create-resume-btn" class="btn-gradient mt-10 px-6 sm:px-8 py-3 sm:py-4 font-bold rounded-lg text-base sm:text-lg transition-opacity transform hover:scale-105 animate-slideIn" style="animation-delay: 0.4s;">Start Building for Free</button>
+                    </div>
+                    <div class="lg:w-1/2 w-full relative h-80 lg:h-96 flex items-center justify-center">
+                        <div class="absolute w-full h-full">
+                            <div class="hero-card absolute top-10 left-10 p-4 rounded-xl shadow-custom-heavy bg-card_bg/80 backdrop-blur-sm animate-hero-card-float border border-border_light" style="animation-delay: 0.2s; animation-duration: 7s;">
+                                <h3 class="font-bold text-accent">Experience</h3>
+                                <div class="w-32 h-2 mt-2 bg-border_light rounded"></div>
+                                <div class="w-24 h-2 mt-2 bg-border_light rounded"></div>
+                            </div>
+                            <div class="hero-card absolute top-1/3 right-5 p-4 rounded-xl shadow-custom-heavy bg-card_bg/80 backdrop-blur-sm animate-hero-card-float border border-border_light" style="animation-delay: 0.5s;">
+                                <h3 class="font-bold text-accent">Abhinav sinha</h3>
+                                <p class="text-sm text-text_light">Software Engineer</p>
+                            </div>
+                             <div class="hero-card absolute bottom-10 left-20 p-4 rounded-xl shadow-custom-heavy bg-card_bg/80 backdrop-blur-sm animate-hero-card-float border border-border_light" style="animation-duration: 8s;">
+                                <h3 class="font-bold text-accent">Skills</h3>
+                                <div class="flex gap-2 mt-2">
+                                    <div class="w-10 h-3 bg-accent/20 rounded-full"></div>
+                                    <div class="w-12 h-3 bg-accent/20 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                 <h2 class="text-3xl sm:text-4xl font-bold font-serif text-primary mb-4">How It Works</h2>
+                <p class="text-text_light text-lg mb-12">Create your perfect resume in three simple steps.</p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="how-it-works-step p-8 text-center animate-slideIn">
+                        <div class="icon-background w-20 h-20 bg-card_bg border border-border_light rounded-full mx-auto flex items-center justify-center mb-4">
+                            <svg class="w-10 h-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">1. Fill in Details</h3>
+                        <p class="text-text_light">Simply enter your personal and professional information into our guided forms.</p>
+                    </div>
+                    <div class="how-it-works-step p-8 text-center animate-slideIn" style="animation-delay: 0.2s;">
+                        <div class="icon-background w-20 h-20 bg-card_bg border border-border_light rounded-full mx-auto flex items-center justify-center mb-4">
+                             <svg class="w-10 h-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">2. See it Live</h3>
+                        <p class="text-text_light">Watch your resume come to life in real-time with our live preview panel.</p>
+                    </div>
+                     <div class="how-it-works-step p-8 text-center animate-slideIn" style="animation-delay: 0.4s;">
+                        <div class="icon-background w-20 h-20 bg-card_bg border border-border_light rounded-full mx-auto flex items-center justify-center mb-4">
+                            <svg class="w-10 h-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">3. Download PDF</h3>
+                        <p class="text-text_light">Download a print-ready PDF of your resume, perfect for job applications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="py-16 sm:py-20 bg-background">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-primary mb-4">Why Choose AbhiResume?</h2>
+                <p class="text-text_light text-lg mb-12">Everything you need to create the perfect resume.</p>
+                <div class="grid md:grid-cols-3 gap-8 perspective">
+                    <div class="feature-card p-8 rounded-xl border border-border_light bg-card_bg">
+                        <svg class="w-12 h-12 text-accent mx-auto mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                        <h3 class="text-xl font-bold mb-2">Easy & Intuitive</h3>
+                        <p class="text-text_light">Fill in your details with our simple form, and see the changes happen live. No confusing menus or options.</p>
+                    </div>
+                    <div class="feature-card p-8 rounded-xl border border-border_light bg-card_bg">
+                         <svg class="w-12 h-12 text-accent mx-auto mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <h3 class="text-xl font-bold mb-2">Professional Templates</h3>
+                        <p class="text-text_light">Our clean, professional template is designed to be readable and ATS-friendly, helping you get noticed.</p>
+                    </div>
+                     <div class="feature-card p-8 rounded-xl border border-border_light bg-card_bg">
+                        <svg class="w-12 h-12 text-accent mx-auto mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <h3 class="text-xl font-bold mb-2">ATS-Friendly</h3>
+                        <p class="text-text_light">Our resume format is optimized for applicant tracking systems, ensuring your application gets seen.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="py-16 sm:py-20">
+             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-primary mb-4">Loved by Professionals</h2>
+                <p class="text-text_light text-lg mb-12">See what our users are saying about AbhiResume.</p>
+                 <div class="grid md:grid-cols-2 gap-8 text-left perspective">
+                    <div class="testimonial-card p-8 rounded-xl border border-border_light bg-card_bg">
+                        <p class="text-text_dark mb-4">"AbhiResume made it incredibly simple to create a professional-looking resume. I had a downloadable PDF in less than 15 minutes. Highly recommended!"</p>
+                        <div class="flex items-center">
+                            <img class="w-12 h-12 rounded-full mr-4 object-cover" src="https://placehold.co/100x100/262626/EAEAEA?text=SJ" alt="Sarah J.">
+                            <div>
+                                <p class="font-bold text-text_dark">Sarah J.</p>
+                                <p class="text-text_light">Marketing Manager</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="testimonial-card p-8 rounded-xl border border-border_light bg-card_bg">
+                        <p class="text-text_dark mb-4">"As a developer, I wanted a clean, simple, and effective resume. AbhiResume delivered exactly that. The live preview feature is a game-changer."</p>
+                         <div class="flex items-center">
+                            <img class="w-12 h-12 rounded-full mr-4 object-cover" src="https://placehold.co/100x100/262626/EAEAEA?text=MB" alt="Michael B.">
+                            <div>
+                                <p class="font-bold text-text_dark">Michael B.</p>
+                                <p class="text-text_light">Software Engineer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-12 bg-card_bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-text_light">
+                <p>&copy; 2025 AbhiResume. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </main>
+    
+    <!-- Resume Builder Page (Initially Hidden) -->
+    <div id="builder-page" class="hidden">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8 p-4 sm:p-8 lg:p-16">
+            <!-- Main Form Panel -->
+            <div class="no-print bg-card_bg p-4 sm:p-8 rounded-2xl shadow-custom-light lg:w-1/2 flex-shrink-0 animate-fadeIn border border-border_light" style="animation-delay: 0.1s;">
+                <header class="mb-8 flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <button id="back-to-home-btn" class="p-2 text-text_light hover:text-accent transition-colors">
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <div>
+                            <h1 class="text-2xl sm:text-3xl font-bold text-accent">Resume Builder</h1>
+                            <p class="text-text_light">Fill in your details below.</p>
+                        </div>
+                    </div>
+                    <!-- Theme Switcher -->
+                    <button id="theme-toggle" class="p-2 rounded-full text-text_light hover:bg-border_light transition-colors">
+                        <svg id="moon-icon" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                        <svg id="sun-icon" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="display: none;"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.332 1.668a1 1 0 01.707 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 01.707-.007zm2.365 4.966a1 1 0 01-.257 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414.257zM19 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM4.332 15.668a1 1 0 01-1.414-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707zM10 18a1 1 0 01-1-1v-1a1 1 0 112 0v1a1 1 0 01-1 1zM2.707 13.293a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 111.414-1.414l.707.707zM10 6a4 4 0 110 8 4 4 0 010-8z"></path></svg>
+                    </button>
+                </header>
+                
+                <form id="builder-form" class="space-y-8">
+                    <!-- Personal Info -->
+                    <div class="section-card p-6 rounded-xl space-y-4 animate-slideIn" style="animation-delay: 0.2s;">
+                        <h2 class="text-2xl font-semibold text-text_dark flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-accent"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Personal Information
+                        </h2>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" id="name" placeholder="Full Name" required class="p-3 rounded-lg focus:ring-2 border border-border_light">
+                            <input type="text" id="title" placeholder="Professional Title" class="p-3 rounded-lg focus:ring-2 border border-border_light">
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="email" id="email" placeholder="Email Address" required class="p-3 rounded-lg focus:ring-2 border border-border_light">
+                            <input type="tel" id="phone" placeholder="Phone Number" class="p-3 rounded-lg focus:ring-2 border border-border_light">
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" id="location" placeholder="City, Country" class="p-3 rounded-lg focus:ring-2 border border-border_light">
+                            <input type="url" id="website" placeholder="Portfolio/Website URL" class="p-3 rounded-lg focus:ring-2 border border-border_light">
+                        </div>
+                        <textarea id="summary" placeholder="A brief professional summary..." rows="4" class="w-full p-3 rounded-lg focus:ring-2 border border-border_light"></textarea>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="section-card p-6 rounded-xl space-y-4 animate-slideIn" style="animation-delay: 0.3s;">
+                        <h2 class="text-2xl font-semibold text-text_dark flex items-center gap-2">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-accent"><path d="M12 2l-7 12h14l-7-12zM5 14l-2 3h18l-2-3-7 12z"/></svg>
+                            Skills
+                        </h2>
+                        <div class="flex flex-wrap gap-2 mb-4" id="skills-container"></div>
+                        <input type="text" id="skill-input" placeholder="Add a skill and press Enter" class="w-full p-3 rounded-lg focus:ring-2 border border-border_light">
+                    </div>
+
+                    <!-- Education -->
+                    <div class="section-card p-6 rounded-xl space-y-4 animate-slideIn" style="animation-delay: 0.4s;">
+                        <h2 class="text-2xl font-semibold text-text_dark flex items-center gap-2">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-accent"><path d="M12 18L5 22l7-4 7 4-7-4zm0 0V4m-7 4l7-4 7 4"/></svg>
+                            Education
+                        </h2>
+                        <div id="education-entries" class="space-y-4"></div>
+                        <button type="button" id="add-education" class="btn-gradient w-full p-3 font-semibold hover:opacity-90 transition-opacity transform hover:scale-105 rounded-lg">Add Education</button>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="section-card p-6 rounded-xl space-y-4 animate-slideIn" style="animation-delay: 0.5s;">
+                        <h2 class="text-2xl font-semibold text-text_dark flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-accent"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 18v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2"/></svg>
+                            Experience
+                        </h2>
+                        <div id="experience-entries" class="space-y-4"></div>
+                        <button type="button" id="add-experience" class="btn-gradient w-full p-3 font-semibold hover:opacity-90 transition-opacity transform hover:scale-105 rounded-lg">Add Experience</button>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="section-card p-6 rounded-xl space-y-4 animate-slideIn" style="animation-delay: 0.6s;">
+                        <h2 class="text-2xl font-semibold text-text_dark flex items-center gap-2">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-accent"><path d="M16 18l4-4L16 10M8 6L4 10l4 4"/><path d="M13 4l-2 16"/></svg>
+                            Projects
+                        </h2>
+                        <div id="projects-entries" class="space-y-4"></div>
+                        <button type="button" id="add-project" class="btn-gradient w-full p-3 font-semibold hover:opacity-90 transition-opacity transform hover:scale-105 rounded-lg">Add Project</button>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start animate-slideIn" style="animation-delay: 0.7s;">
+                        <button type="button" id="reset-btn" class="flex-1 p-3 bg-accent/20 border border-accent/30 text-accent rounded-lg font-semibold hover:bg-accent/30 transition-all transform hover:scale-105">Clear Form</button>
+                        <button type="button" id="sample-btn" class="flex-1 p-3 border border-border_light text-primary rounded-lg font-semibold hover:bg-black/10 transition-all transform hover:scale-105">Fill Sample Data</button>
+                        <button type="button" id="print-btn" class="btn-gradient flex-1 p-3 font-semibold hover:opacity-90 transition-opacity transform hover:scale-105 rounded-lg">Download / Print PDF</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Live Preview Panel -->
+            <div class="p-4 sm:p-8 rounded-2xl shadow-custom-heavy lg:w-1/2 min-h-screen resume-page">
+                <div id="resume-preview" class="print-text-dark">
+                    <!-- Header -->
+                    <div class="text-center mb-8">
+                        <h1 id="preview-name" class="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-text_dark leading-tight print-text-dark">Your Name</h1>
+                        <p id="preview-title" class="text-lg sm:text-xl md:text-2xl text-text_light font-medium mt-1 print-text-light">Professional Title</p>
+                    </div>
+                    
+                    <!-- Summary Section -->
+                    <div id="preview-summary-section" class="resume-section animate-slideIn mb-8" style="animation-delay: 0.9s;">
+                        <h2 class="resume-header text-xl sm:text-2xl font-semibold mb-3 pb-2 border-b-2 print-border-accent text-text_dark print-text-dark flex items-center gap-2">
+                            <svg class="w-5 h-5 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Summary
+                        </h2>
+                        <p id="preview-summary" class="text-text_dark leading-relaxed mt-2 print-text-dark"></p>
+                    </div>
+
+                    <!-- Two-Column Layout -->
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <!-- Left Column -->
+                        <div class="md:w-1/3 space-y-8">
+                            <div id="preview-contact-section" class="resume-section animate-slideIn" style="animation-delay: 0.9s;">
+                                <h2 class="resume-header text-xl sm:text-2xl font-semibold mb-3 pb-2 border-b-2 print-border-accent text-text_dark print-text-dark flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                    Contact
+                                </h2>
+                                <div id="preview-contact" class="space-y-2 text-sm text-text_light print-text-light"></div>
+                            </div>
+                            <div id="preview-education-section" class="resume-section animate-slideIn" style="animation-delay: 1.1s;">
+                                 <h2 class="resume-header text-xl sm:text-2xl font-semibold mb-3 pb-2 border-b-2 print-border-accent text-text_dark print-text-dark flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18L5 22l7-4 7 4-7-4zm0 0V4m-7 4l7-4 7 4"/></svg>
+                                    Education
+                                </h2>
+                                <div id="preview-education" class="space-y-4"></div>
+                            </div>
+                             <div id="preview-skills-section" class="resume-section animate-slideIn" style="animation-delay: 1.0s;">
+                                <h2 class="resume-header text-xl sm:text-2xl font-semibold mb-3 pb-2 border-b-2 print-border-accent text-text_dark print-text-dark flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l-7 12h14l-7-12zM5 14l-2 3h18l-2-3-7 12z"/></svg>
+                                    Skills
+                                </h2>
+                                <div id="preview-skills" class="flex flex-wrap gap-2 mt-2"></div>
+                            </div>
+                        </div>
+                        <!-- Right Column -->
+                        <div class="md:w-2/3 space-y-8">
+                            <div id="preview-experience-section" class="resume-section animate-slideIn" style="animation-delay: 1.2s;">
+                                <h2 class="resume-header text-xl sm:text-2xl font-semibold mb-3 pb-2 border-b-2 print-border-accent text-text_dark print-text-dark flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M12 18v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2"/></svg>
+                                    Experience
+                                </h2>
+                                <div id="preview-experience" class="space-y-6"></div>
+                            </div>
+                            <div id="preview-projects-section" class="resume-section animate-slideIn" style="animation-delay: 1.3s;">
+                                <h2 class="resume-header text-xl sm:text-2xl font-semibold mb-3 pb-2 border-b-2 print-border-accent text-text_dark print-text-dark flex items-center gap-2">
+                                   <svg class="w-5 h-5 text-accent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l4-4L16 10M8 6L4 10l4 4"/><path d="M13 4l-2 16"/></svg>
+                                    Projects
+                                </h2>
+                                <div id="preview-projects" class="space-y-6"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-black bg-opacity-75 flex justify-center items-center z-50 animate-fadeIn hidden">
+        <div class="p-8 rounded-lg shadow-custom-heavy text-center animate-scaleUp bg-card_bg border border-border_light">
+            <h3 class="text-text_dark text-2xl font-bold mb-4">Are you sure?</h3>
+            <p class="text-text_light mb-6">This will clear all form data. This action cannot be undone.</p>
+            <div class="flex justify-center gap-4">
+                <button id="modal-cancel-btn" class="p-3 bg-primary border border-border_light text-background rounded-lg font-semibold hover:opacity-90 transition-opacity">Cancel</button>
+                <button id="modal-confirm-btn" class="p-3 bg-accent rounded-lg text-white font-semibold hover:opacity-90 transition-opacity">Clear All</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
